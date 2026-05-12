@@ -6,7 +6,7 @@ session_status() === PHP_SESSION_NONE && session_start();
  */
 function requireLogin(): void {
     if (empty($_SESSION['user_id'])) {
-        header('Location: php/index.php');
+        header('Location: ../index.php'); // kani ang issue.
         exit;
     }
 }

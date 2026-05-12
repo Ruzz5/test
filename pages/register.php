@@ -34,7 +34,7 @@ if (!empty($_SESSION['user_id'])) {
         <!-- Status alert -->
         <div class="alert" id="registerAlert"></div>
 
-        <form class="auth-form" id="registerForm" novalidate>
+        <form class="auth-form" id="registerForm" method="POST" novalidate>
             <div class="form-group">
                 <input type="email" name="email" class="form-control"
                        placeholder="Email Address" required autocomplete="email">

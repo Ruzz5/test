@@ -18,7 +18,7 @@ const Toast = {
         const t = document.createElement('div');
         t.className = `toast toast-${type}`;
         t.innerHTML = `
-            <span>${type === 'success' ? '✓' : '✕'}</span>
+            <span>${type === 'success' ? '[OK]' : '[ERR]'}</span>
             <span>${message}</span>`;
         this.container.appendChild(t);
 
@@ -274,7 +274,6 @@ class TableManager {
         Modal.open(`${this.entity}-modal`);
 
         // Update submit button label
-        const modal = document.getElementById(`${this.entity}-modal`);
         const submitBtn = modal.querySelector('.btn-primary[onclick*="submitForm"]');
         if (submitBtn) submitBtn.textContent = id ? 'Save Changes' : 'Add';
     }
@@ -338,11 +337,15 @@ function initLoginForm() {
         btn.disabled    = true;
 
         const fd  = new FormData(form);
-        const res = await fetch('php/login.php', { method: 'POST', body: fd });
+        const res = await fetch('/php/login.php', {
+            method: 'POST',
+            body: fd,
+            credentials: 'same-origin'
+        });
         const data = await res.json();
 
         if (data.success) {
-            window.location.href = 'pages/dashboard.php';
+            window.location.href = '/pages/dashboard.php';
         } else {
             alert.textContent = data.error;
             alert.classList.add('show');

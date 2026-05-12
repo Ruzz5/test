@@ -27,15 +27,15 @@ if (!empty($_SESSION['user_id'])) {
         </div>
     </div>
 
-//login form
+<!-- login form -->
     <div class="auth-panel">
         <h1 class="auth-logo">Peak<span>Book</span></h1>
         <p class="auth-subtitle">Book Inventory Management System</p>
 
-//error alert
+<!-- error alert -->
         <div class="alert alert-error" id="loginAlert"></div>
 
-        <form class="auth-form" id="loginForm" novalidate>
+        <form class="auth-form" id="loginForm" novalidate method="POST">
             <div class="form-group">
                 <input type="email" name="email" class="form-control"
                        placeholder="Email Address" required autocomplete="email">
